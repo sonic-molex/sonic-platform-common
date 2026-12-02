@@ -370,9 +370,6 @@ class SsdUtil(StorageCommon):
 
     def parse_atp_info(self):
         if self.vendor_ssd_info:
-            # Some ATP SATA models (e.g. "ATP SATA III M.2 2242") report health
-            # only in the generic ID 231 and have no ID 248. Keep the value from
-            # parse_generic_ssd_info instead of overwriting it with N/A.
             health_raw = self.parse_id_number(ATP_HEALTH_ID, self.vendor_ssd_info)
             if health_raw != NOT_AVAILABLE:
                 self.health = health_raw.split()[-1]
